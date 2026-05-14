@@ -1,0 +1,16 @@
+{
+  "name": "smartdesk",
+  "private": true,
+  "workspaces": [
+    "apps/api",
+    "apps/web"
+  ],
+  "scripts": {
+    "dev": "concurrently -n api,web -c blue,green \"npm run dev -w @smartdesk/api\" \"npm run dev -w @smartdesk/web\"",
+    "build": "npm run build -w @smartdesk/api && npm run build -w @smartdesk/web",
+    "seed:it": "npm run seed:it -w @smartdesk/api"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
